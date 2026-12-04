@@ -1,0 +1,4 @@
+total 4.0K
+-rw-r--r-- 1 alperenylmzk alperenylmzk 455 Dec  4 16:33 kulup-2026-12-04.tar.gz
+drwxrwxr-x alperenylmzk/kulup 0 2026-12-04 15:58 srv/kulup/
+-rw-r--r-- alperenylmzk/alperenylmzk 400 2026-12-04 16:30 srv/kulup/index.html
