@@ -1,4 +1,4 @@
-3 Aralık: Linux atölyesi, B blok 204
-10 Aralık: Git ile ekip çalışması semineri
-17 Aralık: Dönem sonu buluşması
-24 Aralık: Yeni yıl etkinliği
+9 Aralık: Linux'a Giriş - İlk Adımlar
+15 Aralık: Linux Temelli Geliştirme Programı
+19 Aralık: GitHub'ı Etkin Kullanma Semineri
+25 Aralık: Noel Kutlaması
