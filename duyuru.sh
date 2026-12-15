@@ -142,7 +142,6 @@ cat << HTML > "$SAYFA"
   <canvas id="kar"></canvas>
   <div class="kapsayici">
     <header>
-      <div class="ust-etiket">❄ Kış Dönemi · Bilişim Kulübü</div>
       <h1>Bilişim Kulübü Duyuruları</h1>
       <div class="meta">
         <span class="rozet">$SAYI Duyuru</span>
