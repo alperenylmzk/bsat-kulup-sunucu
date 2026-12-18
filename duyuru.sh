@@ -1,5 +1,5 @@
 #!/bin/bash
-# duyuru.sh — duyurular.txt dosyasından sakin kar/Christmas temalı kulüp sayfasını üretir
+# duyuru.sh — duyurular.txt dosyasından sakin kar ve yılbaşı ağacı temalı kulüp sayfasını üretir
 
 KAYNAK="$HOME/kulup-sunucu/duyurular.txt"
 SAYFA="/srv/kulup/index.html"
@@ -37,6 +37,30 @@ cat << HTML > "$SAYFA"
       pointer-events: none;
       z-index: 0;
     }
+    .agac {
+      position: fixed;
+      bottom: -8px;
+      width: 240px;
+      height: auto;
+      opacity: 0.28;
+      pointer-events: none;
+      z-index: 0;
+      filter: drop-shadow(0 0 24px rgba(34, 197, 94, 0.16));
+    }
+    .agac.sol { left: 12px; }
+    .agac.sag { right: 12px; transform: scaleX(-1); }
+    .isik {
+      animation: parilti 3.8s ease-in-out infinite;
+    }
+    .isik.iki { animation-delay: 1.4s; }
+    .isik.uc { animation-delay: 2.6s; }
+    @keyframes parilti {
+      0%, 100% { opacity: 0.35; }
+      50% { opacity: 1; }
+    }
+    @media (max-width: 960px) {
+      .agac { display: none; }
+    }
     .kapsayici {
       width: 100%;
       max-width: 720px;
@@ -52,15 +76,6 @@ cat << HTML > "$SAYFA"
       padding: 30px 28px;
       margin-bottom: 22px;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
-    }
-    .ust-etiket {
-      display: inline-block;
-      font-size: 0.78rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: #fbbf24;
-      margin-bottom: 10px;
-      font-weight: 600;
     }
     h1 {
       font-size: 1.85rem;
@@ -140,6 +155,43 @@ cat << HTML > "$SAYFA"
 </head>
 <body>
   <canvas id="kar"></canvas>
+
+  <!-- Sol Yarı Saydam Yılbaşı Ağacı -->
+  <svg class="agac sol" viewBox="0 0 200 320" aria-hidden="true">
+    <rect x="88" y="270" width="24" height="44" rx="4" fill="#3f2e21"/>
+    <polygon points="100,26 42,120 158,120" fill="#166534"/>
+    <polygon points="100,82 30,192 170,192" fill="#15803d"/>
+    <polygon points="100,145 18,274 182,274" fill="#14532d"/>
+    <polygon points="100,8 106,24 123,24 109,34 114,50 100,40 86,50 91,34 77,24 94,24" fill="#fbbf24" class="isik"/>
+    <circle cx="82" cy="108" r="4" fill="#fde68a" class="isik iki"/>
+    <circle cx="122" cy="104" r="3.5" fill="#86efac" class="isik"/>
+    <circle cx="70" cy="176" r="4" fill="#fbbf24" class="isik uc"/>
+    <circle cx="106" cy="160" r="3.5" fill="#fde68a" class="isik"/>
+    <circle cx="136" cy="180" r="4" fill="#86efac" class="isik iki"/>
+    <circle cx="58" cy="250" r="4.5" fill="#fde68a" class="isik"/>
+    <circle cx="96" cy="232" r="4" fill="#fbbf24" class="isik uc"/>
+    <circle cx="132" cy="248" r="4.5" fill="#86efac" class="isik iki"/>
+    <circle cx="152" cy="260" r="3.5" fill="#fde68a" class="isik"/>
+  </svg>
+
+  <!-- Sağ Yarı Saydam Yılbaşı Ağacı -->
+  <svg class="agac sag" viewBox="0 0 200 320" aria-hidden="true">
+    <rect x="88" y="270" width="24" height="44" rx="4" fill="#3f2e21"/>
+    <polygon points="100,26 42,120 158,120" fill="#166534"/>
+    <polygon points="100,82 30,192 170,192" fill="#15803d"/>
+    <polygon points="100,145 18,274 182,274" fill="#14532d"/>
+    <polygon points="100,8 106,24 123,24 109,34 114,50 100,40 86,50 91,34 77,24 94,24" fill="#fbbf24" class="isik"/>
+    <circle cx="82" cy="108" r="4" fill="#fde68a" class="isik iki"/>
+    <circle cx="122" cy="104" r="3.5" fill="#86efac" class="isik"/>
+    <circle cx="70" cy="176" r="4" fill="#fbbf24" class="isik uc"/>
+    <circle cx="106" cy="160" r="3.5" fill="#fde68a" class="isik"/>
+    <circle cx="136" cy="180" r="4" fill="#86efac" class="isik iki"/>
+    <circle cx="58" cy="250" r="4.5" fill="#fde68a" class="isik"/>
+    <circle cx="96" cy="232" r="4" fill="#fbbf24" class="isik uc"/>
+    <circle cx="132" cy="248" r="4.5" fill="#86efac" class="isik iki"/>
+    <circle cx="152" cy="260" r="3.5" fill="#fde68a" class="isik"/>
+  </svg>
+
   <div class="kapsayici">
     <header>
       <h1>Bilişim Kulübü Duyuruları</h1>
