@@ -1,5 +1,5 @@
 #!/bin/bash
-# duyuru.sh — duyurular.txt dosyasından sakin kar ve yılbaşı ağacı temalı kulüp sayfasını üretir
+# duyuru.sh — duyurular.txt dosyasından kar ve ışıltılı parçacık ağaçlı kulüp sayfasını üretir
 
 KAYNAK="$HOME/kulup-sunucu/duyurular.txt"
 SAYFA="/srv/kulup/index.html"
@@ -20,7 +20,7 @@ cat << HTML > "$SAYFA"
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at 50% 0%, #132338 0%, #090e17 55%, #070b12 100%);
+      background: radial-gradient(circle at 50% 0%, #132844 0%, #0a1424 55%, #070d18 100%);
       color: #e2e8f0;
       min-height: 100vh;
       display: flex;
@@ -37,29 +37,19 @@ cat << HTML > "$SAYFA"
       pointer-events: none;
       z-index: 0;
     }
-    .agac {
+    .agac-canvas {
       position: fixed;
-      bottom: -8px;
-      width: 240px;
-      height: auto;
-      opacity: 0.28;
+      bottom: 8px;
+      width: 280px;
+      height: 390px;
+      opacity: 0.48;
       pointer-events: none;
       z-index: 0;
-      filter: drop-shadow(0 0 24px rgba(34, 197, 94, 0.16));
     }
-    .agac.sol { left: 12px; }
-    .agac.sag { right: 12px; transform: scaleX(-1); }
-    .isik {
-      animation: parilti 3.8s ease-in-out infinite;
-    }
-    .isik.iki { animation-delay: 1.4s; }
-    .isik.uc { animation-delay: 2.6s; }
-    @keyframes parilti {
-      0%, 100% { opacity: 0.35; }
-      50% { opacity: 1; }
-    }
-    @media (max-width: 960px) {
-      .agac { display: none; }
+    #agac-sol { left: 10px; }
+    #agac-sag { right: 10px; transform: scaleX(-1); }
+    @media (max-width: 1020px) {
+      .agac-canvas { display: none; }
     }
     .kapsayici {
       width: 100%;
@@ -68,10 +58,10 @@ cat << HTML > "$SAYFA"
       z-index: 1;
     }
     header {
-      background: rgba(15, 23, 42, 0.65);
+      background: rgba(12, 22, 38, 0.68);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(251, 191, 36, 0.25);
+      border: 1px solid rgba(251, 191, 36, 0.28);
       border-radius: 20px;
       padding: 30px 28px;
       margin-bottom: 22px;
@@ -93,9 +83,9 @@ cat << HTML > "$SAYFA"
       color: #94a3b8;
     }
     .rozet {
-      background: rgba(22, 101, 52, 0.35);
-      border: 1px solid rgba(74, 222, 128, 0.35);
-      color: #86efac;
+      background: rgba(16, 185, 129, 0.18);
+      border: 1px solid rgba(52, 211, 153, 0.38);
+      color: #6ee7b7;
       padding: 4px 12px;
       border-radius: 999px;
       font-weight: 600;
@@ -106,7 +96,7 @@ cat << HTML > "$SAYFA"
       gap: 12px;
     }
     .kart {
-      background: rgba(15, 23, 42, 0.6);
+      background: rgba(12, 22, 38, 0.62);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       border: 1px solid rgba(148, 163, 184, 0.16);
@@ -140,7 +130,7 @@ cat << HTML > "$SAYFA"
     footer {
       margin-top: 24px;
       padding: 14px 18px;
-      background: rgba(15, 23, 42, 0.55);
+      background: rgba(12, 22, 38, 0.58);
       backdrop-filter: blur(10px);
       border: 1px solid rgba(148, 163, 184, 0.14);
       border-radius: 14px;
@@ -155,42 +145,8 @@ cat << HTML > "$SAYFA"
 </head>
 <body>
   <canvas id="kar"></canvas>
-
-  <!-- Sol Yarı Saydam Yılbaşı Ağacı -->
-  <svg class="agac sol" viewBox="0 0 200 320" aria-hidden="true">
-    <rect x="88" y="270" width="24" height="44" rx="4" fill="#3f2e21"/>
-    <polygon points="100,26 42,120 158,120" fill="#166534"/>
-    <polygon points="100,82 30,192 170,192" fill="#15803d"/>
-    <polygon points="100,145 18,274 182,274" fill="#14532d"/>
-    <polygon points="100,8 106,24 123,24 109,34 114,50 100,40 86,50 91,34 77,24 94,24" fill="#fbbf24" class="isik"/>
-    <circle cx="82" cy="108" r="4" fill="#fde68a" class="isik iki"/>
-    <circle cx="122" cy="104" r="3.5" fill="#86efac" class="isik"/>
-    <circle cx="70" cy="176" r="4" fill="#fbbf24" class="isik uc"/>
-    <circle cx="106" cy="160" r="3.5" fill="#fde68a" class="isik"/>
-    <circle cx="136" cy="180" r="4" fill="#86efac" class="isik iki"/>
-    <circle cx="58" cy="250" r="4.5" fill="#fde68a" class="isik"/>
-    <circle cx="96" cy="232" r="4" fill="#fbbf24" class="isik uc"/>
-    <circle cx="132" cy="248" r="4.5" fill="#86efac" class="isik iki"/>
-    <circle cx="152" cy="260" r="3.5" fill="#fde68a" class="isik"/>
-  </svg>
-
-  <!-- Sağ Yarı Saydam Yılbaşı Ağacı -->
-  <svg class="agac sag" viewBox="0 0 200 320" aria-hidden="true">
-    <rect x="88" y="270" width="24" height="44" rx="4" fill="#3f2e21"/>
-    <polygon points="100,26 42,120 158,120" fill="#166534"/>
-    <polygon points="100,82 30,192 170,192" fill="#15803d"/>
-    <polygon points="100,145 18,274 182,274" fill="#14532d"/>
-    <polygon points="100,8 106,24 123,24 109,34 114,50 100,40 86,50 91,34 77,24 94,24" fill="#fbbf24" class="isik"/>
-    <circle cx="82" cy="108" r="4" fill="#fde68a" class="isik iki"/>
-    <circle cx="122" cy="104" r="3.5" fill="#86efac" class="isik"/>
-    <circle cx="70" cy="176" r="4" fill="#fbbf24" class="isik uc"/>
-    <circle cx="106" cy="160" r="3.5" fill="#fde68a" class="isik"/>
-    <circle cx="136" cy="180" r="4" fill="#86efac" class="isik iki"/>
-    <circle cx="58" cy="250" r="4.5" fill="#fde68a" class="isik"/>
-    <circle cx="96" cy="232" r="4" fill="#fbbf24" class="isik uc"/>
-    <circle cx="132" cy="248" r="4.5" fill="#86efac" class="isik iki"/>
-    <circle cx="152" cy="260" r="3.5" fill="#fde68a" class="isik"/>
-  </svg>
+  <canvas id="agac-sol" class="agac-canvas" width="280" height="390"></canvas>
+  <canvas id="agac-sag" class="agac-canvas" width="280" height="390"></canvas>
 
   <div class="kapsayici">
     <header>
@@ -226,51 +182,184 @@ cat << HTML >> "$SAYFA"
       <span>Disk: $DISK</span>
     </footer>
   </div>
+HTML
+
+cat << 'HTMLJS' >> "$SAYFA"
   <script>
     (function () {
-      var canvas = document.getElementById('kar');
-      var ctx = canvas.getContext('2d');
-      var w, h;
+      // Sakin kar yağışı
+      var karCanvas = document.getElementById('kar');
+      var kctx = karCanvas.getContext('2d');
+      var kw, kh;
       var taneler = [];
-      var adet = 42;
 
-      function boyutla() {
-        w = canvas.width = window.innerWidth;
-        h = canvas.height = window.innerHeight;
+      function karBoyutla() {
+        kw = karCanvas.width = window.innerWidth;
+        kh = karCanvas.height = window.innerHeight;
       }
-      boyutla();
-      window.addEventListener('resize', boyutla);
+      karBoyutla();
+      window.addEventListener('resize', karBoyutla);
 
-      for (var i = 0; i < adet; i++) {
+      for (var i = 0; i < 48; i++) {
         taneler.push({
-          x: Math.random() * w,
-          y: Math.random() * h,
-          r: Math.random() * 2.2 + 0.8,
-          vy: Math.random() * 0.55 + 0.25,
-          vx: (Math.random() - 0.5) * 0.3,
+          x: Math.random() * kw,
+          y: Math.random() * kh,
+          r: Math.random() * 2.1 + 0.7,
+          vy: Math.random() * 0.5 + 0.22,
+          vx: (Math.random() - 0.5) * 0.25,
           a: Math.random() * 0.45 + 0.2
         });
       }
 
-      function ciz() {
-        ctx.clearRect(0, 0, w, h);
-        for (var i = 0; i < adet; i++) {
-          var t = taneler[i];
-          ctx.beginPath();
-          ctx.arc(t.x, t.y, t.r, 0, Math.PI * 2);
-          ctx.fillStyle = 'rgba(226, 232, 240, ' + t.a + ')';
-          ctx.fill();
-          t.y += t.vy;
-          t.x += t.vx + Math.sin(t.y * 0.01) * 0.15;
-          if (t.y > h + 5) { t.y = -5; t.x = Math.random() * w; }
-          if (t.x > w + 5) t.x = -5;
-          if (t.x < -5) t.x = w + 5;
+      // Parçacıklı, ışıltılı spiral yılbaşı ağacı oluşturucu
+      function agacOlustur(id, faz) {
+        var c = document.getElementById(id);
+        var ctx = c.getContext('2d');
+        var w = c.width;
+        var h = c.height;
+        var cx = w / 2;
+
+        var yaprakRenkleri = ['#065f46', '#047857', '#059669', '#10b981', '#16a34a', '#22c55e', '#34d399', '#6ee7b7'];
+        var yapraklar = [];
+
+        // 5 katmanlı dolgun çam silüeti
+        var katmanSayisi = 5;
+        for (var k = 0; k < katmanSayisi; k++) {
+          var ustY = 58 + k * 46;
+          var altY = 128 + k * 54;
+          var genislik = 36 + k * 25;
+          var adet = 110 + k * 45;
+
+          for (var j = 0; j < adet; j++) {
+            var u = Math.pow(Math.random(), 0.72);
+            var y = ustY + u * (altY - ustY);
+            var dalDalga = Math.sin(u * Math.PI) * 5;
+            var maxX = u * (genislik + dalDalga);
+            var x = cx + (Math.random() * 2 - 1) * maxX;
+            var kenar = Math.abs(x - cx) / (maxX + 1);
+            var renkIndex = Math.min(
+              yaprakRenkleri.length - 1,
+              Math.floor((0.35 + kenar * 0.65) * Math.random() * yaprakRenkleri.length)
+            );
+            yapraklar.push({
+              x: x,
+              y: y + Math.abs(x - cx) * 0.08,
+              r: Math.random() * 1.9 + 0.9,
+              renk: yaprakRenkleri[renkIndex],
+              faz: Math.random() * Math.PI * 2,
+              hiz: 0.015 + Math.random() * 0.025,
+              parlak: Math.random() < 0.06
+            });
+          }
         }
-        requestAnimationFrame(ciz);
+
+        // Spiral yıldız tozu şeridi
+        var spiral = [];
+        for (var s = 0; s < 110; s++) {
+          var p = s / 110;
+          spiral.push({
+            p: p,
+            aci: p * Math.PI * 7 + faz,
+            sapma: (Math.random() - 0.5) * 10,
+            r: Math.random() * 1.7 + 0.6,
+            faz: Math.random() * Math.PI * 2
+          });
+        }
+
+        return { c: c, ctx: ctx, w: w, h: h, cx: cx, yapraklar: yapraklar, spiral: spiral, faz: faz };
       }
-      ciz();
+
+      function yildizCiz(ctx, cx, cy, disR, icR, t) {
+        var nabiz = 1 + Math.sin(t * 2.2) * 0.08;
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.scale(nabiz, nabiz);
+        ctx.shadowColor = '#fbbf24';
+        ctx.shadowBlur = 18;
+        ctx.beginPath();
+        for (var i = 0; i < 10; i++) {
+          var aci = -Math.PI / 2 + i * Math.PI / 5;
+          var r = i % 2 === 0 ? disR : icR;
+          var px = Math.cos(aci) * r;
+          var py = Math.sin(aci) * r;
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.closePath();
+        ctx.fillStyle = '#fde68a';
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function agacCiz(agac, t) {
+        var ctx = agac.ctx;
+        ctx.clearRect(0, 0, agac.w, agac.h);
+
+        // Gövde
+        ctx.fillStyle = '#452c1e';
+        ctx.fillRect(agac.cx - 11, 336, 22, 42);
+
+        // Yeşil parçacık yapraklar
+        for (var i = 0; i < agac.yapraklar.length; i++) {
+          var yk = agac.yapraklar[i];
+          var isilti = 0.55 + 0.45 * Math.sin(t * (1.2 + yk.hiz * 30) + yk.faz);
+          ctx.globalAlpha = yk.parlak ? 0.5 + 0.5 * isilti : 0.72 + 0.28 * isilti;
+          ctx.fillStyle = yk.parlak ? '#dcfce7' : yk.renk;
+          ctx.beginPath();
+          ctx.arc(yk.x, yk.y, yk.parlak ? yk.r + 0.7 : yk.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Dönen altın/beyaz spiral yıldız tozu
+        for (var s = 0; s < agac.spiral.length; s++) {
+          var sp = agac.spiral[s];
+          var y = 340 - sp.p * 278;
+          var gen = (1 - sp.p) * 116 + 8;
+          var aci = sp.aci + t * 0.45;
+          var onArka = Math.sin(aci);
+          if (onArka > -0.25) {
+            var x = agac.cx + Math.cos(aci) * gen + sp.sapma * 0.4;
+            var alpha = (0.35 + 0.65 * Math.max(0, onArka)) * (0.6 + 0.4 * Math.sin(t * 3 + sp.faz));
+            ctx.globalAlpha = alpha;
+            ctx.fillStyle = s % 3 === 0 ? '#ffffff' : '#fde68a';
+            ctx.beginPath();
+            ctx.arc(x, y + sp.sapma * 0.3, sp.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        ctx.globalAlpha = 1;
+        yildizCiz(ctx, agac.cx, 48, 17, 7.5, t + agac.faz);
+      }
+
+      var solAgac = agacOlustur('agac-sol', 0);
+      var sagAgac = agacOlustur('agac-sag', 1.8);
+
+      var baslangic = Date.now();
+      function dongu() {
+        var t = (Date.now() - baslangic) / 1000;
+
+        kctx.clearRect(0, 0, kw, kh);
+        for (var i = 0; i < taneler.length; i++) {
+          var tn = taneler[i];
+          kctx.beginPath();
+          kctx.arc(tn.x, tn.y, tn.r, 0, Math.PI * 2);
+          kctx.fillStyle = 'rgba(226, 232, 240, ' + tn.a + ')';
+          kctx.fill();
+          tn.y += tn.vy;
+          tn.x += tn.vx + Math.sin(tn.y * 0.01) * 0.14;
+          if (tn.y > kh + 5) { tn.y = -5; tn.x = Math.random() * kw; }
+          if (tn.x > kw + 5) tn.x = -5;
+          if (tn.x < -5) tn.x = kw + 5;
+        }
+
+        agacCiz(solAgac, t);
+        agacCiz(sagAgac, t);
+        requestAnimationFrame(dongu);
+      }
+      dongu();
     })();
   </script>
 </body>
 </html>
-HTML
+HTMLJS
